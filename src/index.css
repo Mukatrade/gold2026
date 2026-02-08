@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 45 80% 95%;
+    --card: 220 20% 10%;
+    --card-foreground: 45 80% 95%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 45 80% 95%;
+    --primary: 45 90% 50%;
+    --primary-foreground: 220 20% 8%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 45 80% 95%;
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 45 90% 50%;
+    --accent-foreground: 220 20% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 45 90% 50%;
+    --radius: 0.75rem;
+    
+    /* Custom Gold Colors */
+    --gold-primary: #FFD700;
+    --gold-light: #FFF4B8;
+    --gold-dark: #B8860B;
+    --gold-gradient: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+    --gold-glow: 0 0 20px rgba(255, 215, 0, 0.4);
+    
+    /* Tech Colors */
+    --tech-blue: #00D4FF;
+    --tech-purple: #8B5CF6;
+    --tech-cyan: #06B6D4;
+    --tech-glow: 0 0 30px rgba(0, 212, 255, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0a0a0f 0%, #12121a 50%, #0d0d12 100%);
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Gold Button Styles */
+  .btn-gold {
+    @apply relative overflow-hidden px-6 py-3 font-semibold rounded-xl transition-all duration-300;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+    color: #0a0a0f;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  }
+  
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+  }
+  
+  .btn-gold:active {
+    transform: translateY(0);
+  }
+  
+  /* Tech Button Styles */
+  .btn-tech {
+    @apply relative px-6 py-3 font-medium rounded-xl transition-all duration-300;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: #00D4FF;
+  }
+  
+  .btn-tech:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  /* Glass Card */
+  .glass-card {
+    @apply rounded-2xl p-6;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 215, 0, 0.1);
+  }
+  
+  /* Gold Card */
+  .gold-card {
+    @apply rounded-2xl p-6;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 165, 0, 0.03) 100%);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.1);
+  }
+  
+  /* Input Styles */
+  .input-gold {
+    @apply px-4 py-3 rounded-xl bg-secondary/50 border border-border transition-all duration-300;
+  }
+  
+  .input-gold:focus {
+    @apply outline-none ring-2 ring-primary/50 border-primary/50;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  }
+  
+  /* Badge Styles */
+  .badge-gold {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    background: rgba(255, 215, 0, 0.15);
+    color: #FFD700;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+  }
+  
+  .badge-tech {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    background: rgba(0, 212, 255, 0.15);
+    color: #00D4FF;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+  
+  /* Status Badges */
+  .status-active {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    background: rgba(34, 197, 94, 0.15);
+    color: #22C55E;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+  
+  .status-pending {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    background: rgba(245, 158, 11, 0.15);
+    color: #F59E0B;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  
+  .status-closed {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    background: rgba(107, 114, 128, 0.15);
+    color: #6B7280;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+  }
+  
+  /* Glow Effects */
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  }
+  
+  .glow-tech {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+  }
+  
+  /* Text Gradients */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-tech {
+    background: linear-gradient(135deg, #00D4FF 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    @apply fixed left-0 top-0 h-full w-64 z-50 transition-all duration-300;
+    background: linear-gradient(180deg, rgba(10, 10, 15, 0.98) 0%, rgba(18, 18, 26, 0.98) 100%);
+    border-right: 1px solid rgba(255, 215, 0, 0.1);
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .sidebar-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    color: #FFD700;
+  }
+  
+  .sidebar-item.active {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 165, 0, 0.1) 100%);
+    color: #FFD700;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+  }
+  
+  /* Animations */
+  @keyframes pulse-gold {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  .animate-pulse-gold {
+    animation: pulse-gold 2s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.5) 0%, rgba(255, 165, 0, 0.5) 100%);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.7) 0%, rgba(255, 165, 0, 0.7) 100%);
+  }
+  
+  /* Table Styles */
+  .data-table {
+    @apply w-full;
+  }
+  
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider;
+    color: rgba(255, 215, 0, 0.8);
+    background: rgba(255, 215, 0, 0.05);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  }
+  
+  .data-table td {
+    @apply px-4 py-3 text-sm;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .data-table tr:hover td {
+    background: rgba(255, 215, 0, 0.03);
+  }
+  
+  /* Match Score Indicator */
+  .match-score {
+    @apply relative w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm;
+  }
+  
+  .match-score-high {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%);
+    border: 2px solid #22C55E;
+    color: #22C55E;
+  }
+  
+  .match-score-medium {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
+    border: 2px solid #F59E0B;
+    color: #F59E0B;
+  }
+  
+  .match-score-low {
+    background: linear-gradient(135deg, rgba(107, 114, 128, 0.2) 0%, rgba(107, 114, 128, 0.1) 100%);
+    border: 2px solid #6B7280;
+    color: #6B7280;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply w-full transform -translate-x-full;
+  }
+  
+  .sidebar.open {
+    @apply translate-x-0;
+  }
+  
+  .glass-card {
+    @apply p-4;
+  }
+}
